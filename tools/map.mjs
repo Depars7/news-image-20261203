@@ -53,7 +53,7 @@ export function landDots(land, w, h, step = 5) {
  * Deterministic: fixed iteration count, no randomness.
  * Returns [{id, tx, ty, x, y}] — (tx,ty) true position, (x,y) drawn position.
  */
-export function relaxPins(pins, w, h, minDist = 14, iters = 80) {
+export function relaxPins(pins, w, h, minDist = 18, iters = 80) {
   const pts = pins.map((p) => {
     const [x, y] = project(p.lon, p.lat, w, h);
     return { id: p.story_id, tx: x, ty: y, x, y };

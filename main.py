@@ -3,9 +3,9 @@
 
 The image (assets/entry.png, shipped in this repository) is the front page
 for Thursday 3 December 2026: a dense newspaper layout rendered at build
-time from HTML+CSS with headless Chromium (tools/render.mjs), with eleven
+time from HTML+CSS with headless Chromium (tools/render.mjs), with thirteen
 drawn SVG illustrations, a day-in-numbers panel, a dot world map and
-eighteen briefs. See tools/README.md for the build pipeline.
+sixteen briefs. See tools/README.md for the build pipeline.
 
 The program does no network, no randomness and no drawing at run time, so
 both runs write the same bytes (verified by tools/build.mjs, which runs the

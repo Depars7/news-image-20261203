@@ -1,5 +1,23 @@
 # CHANGELOG — News Image 3 December 2026
 
+## v4a-fix (4 Dec 2026) — layout polish of v4a, per Belp "coba rapikan lagi layoutnya"
+Final image: `assets/entry.png` (1024×1024, 173,237 bytes, sha256 `36e5a5f455854c76e9b93bbb5e13f1898e6fb7e39776ed3b8153620eff820039`).
+QA 20/20 green; two builds byte-identical; main.py twice byte-identical; OCR 1024 headline+summary 93.5% PASS, brief 93.7% PASS.
+
+### What changed (v4a → v4a-fix, additive polish only — 29 stories, 3+10+16, no new facts)
+- Oceania in the grid: the Australia M5.3 quake brief is promoted to secondary 10 (new flat-vector `quake_house` scene: house + quake crack + seismograph with a red trace); Nvidia (lowest selection score, 45) moves to the briefs panel. Map pin 10 now sits on Queensland, filling the map's empty bottom-right. Thread chip 3 refs reworked to [5, 13] (both ECONOMY, theme-truth still passes). claims.csv untouched.
+- Map pins: relax distance 14→18px (India/Nepal and the DC pair no longer touch; leader lines kept); pin 2 stays at (0,0) but is now explained by a caption under the map: "PIN 2 IS GLOBAL · PIN 3 MARKS THE ATLANTIC FLYBY"; map SVG 160→146px to fit the caption in the 188px panel.
+- Clipper scene: Jupiter's bands are now clipped to the disc (chord-computed, no more Saturn ring) and the red spot is a true circle inside the disc; spacecraft enlarged to 2.2× with gold-framed panels; Earth limb bigger with an atmosphere glow.
+- Kyiv mall scene: ground-floor storefront entrance (recess + gold canopy + glass doors) and two parked cars (light grey + sand) on the forecourt — the mall now reads as a mall, not an abstract slab.
+- Theme chips: number circles replaced by literal dot-separated story numbers ("WAR AND DISPLACEMENT · 1 · 8 · 11").
+- Red accents: parliament hemicycle arcs/dots thickened + a small red flag on the dome; vote scoreboard wax seal enlarged with ribbon tails.
+- main.py docstring corrected (eleven→thirteen illustrations, eighteen→sixteen briefs).
+
+### Quality loop
+- Critique round 1 (200% crops): 3 defects — Jupiter bands still ring-like (bands used w-unit radii, ~3× the disc), mall cars invisible (dark, buried by the ground strip), entrance recess too dark. Fixed, rebuilt.
+- Critique round 2 (200% crops + 512 squint): no defects — Jupiter is a sphere, cars + entrance read, all 13 scenes distinguishable by silhouette + colour at 512.
+- OCR: 768 headline-only 89.3% (1 word short of the 90% bar — "Queensland", an OCR proper-noun confusion; the word is on the poster and readable in the 200% crops). Same honest caveat as v4a: the 768 bar is an OCR-resolution limit, not a human-legibility failure.
+
 ## v3 (4 Dec 2026) — revision of v2, per the v3 revision brief
 Final image: `assets/entry.png` (1024×1024, 718,107 bytes, sha256 `93531e023e002de4abe8abfb491e3d297dab25b8c9137098020c2cb2df7f20fe`).
 QA 20/20 green; two builds byte-identical; main.py twice byte-identical.

@@ -93,7 +93,7 @@ export function buildHTML(data, land) {
   const coveredRegions = [...new Set([...data.leads, ...data.secondary, ...data.brief].map((s) => s.region))].filter((r) => REGIONS_10.includes(r));
   const nRegions = coveredRegions.length;
   const threads = (meta.threads || []).map((t) => {
-    const refs = t.refs.map((r) => `<span class="chip-ref">${r}</span>`).join("");
+    const refs = `<span class="chip-refs">&middot; ${t.refs.join(" &middot; ")}</span>`;
     return `<span class="chip qa-text" data-qa data-field="chip" data-refs="${t.refs.join(",")}"><span class="chip-text">${esc(t.text)}</span>${refs}</span>`;
   }).join("");
 
@@ -121,7 +121,7 @@ export function buildHTML(data, land) {
     </div>`;
   }).join("");
 
-  const mapSvg = renderMap(land, data.map_pins, 288, 160);
+  const mapSvg = renderMap(land, data.map_pins, 288, 146);
   const pinIds = data.map_pins.map((p) => p.story_id).join(",");
   const excludedItems = data.excluded.map((e) => esc(e.text)).join(" &nbsp;·&nbsp; ");
   const usedStatuses = [...new Set([...data.leads, ...data.secondary, ...data.brief].map((s) => s.status))];
@@ -153,7 +153,7 @@ header { height:98px; background:#0F1B3D; color:#FFFFFF; display:flex; flex-dire
 .threads { display:flex; flex-direction:row; gap:6px; margin-top:4px; }
 .chip { display:inline-flex; flex-direction:row; align-items:center; gap:4px; border:1px solid #B8955A; border-radius:9px; padding:2px 7px 2px 8px; white-space:nowrap; }
 .chip-text { font-size:8.5px; font-weight:800; letter-spacing:1px; color:#B8955A; line-height:11px; }
-.chip-ref { width:11px; height:11px; border-radius:50%; background:#B8955A; color:#0F1B3D; font-size:7.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; line-height:11px; }
+.chip-refs { font-size:8.5px; font-weight:800; letter-spacing:0.5px; color:#B8955A; line-height:11px; }
 .header-right { display:flex; flex-direction:column; align-items:flex-end; gap:4px; padding-top:6px; }
 .header-right .counts { font-size:10px; font-weight:700; letter-spacing:1px; color:#B8955A; line-height:12px; }
 .header-right .counts2 { font-size:10px; font-weight:600; letter-spacing:1px; color:#D8D2C4; line-height:12px; }
@@ -213,6 +213,7 @@ header { height:98px; background:#0F1B3D; color:#FFFFFF; display:flex; flex-dire
 .panel-title .t { font-size:9px; font-weight:800; letter-spacing:0.8px; color:#0F1B3D; }
 .panel-title .r { font-size:8px; font-weight:600; letter-spacing:0.5px; color:#4A5568; }
 .map-panel svg { margin-top:4px; display:block; }
+.map-caption { font-size:8px; line-height:10px; letter-spacing:0.4px; color:#4A5568; text-align:center; margin-top:3px; }
 .brief-grid { margin-top:4px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(8, 17px); grid-auto-flow:column; column-gap:12px; }
 .brief-row { height:17px; display:grid; grid-template-columns:46px 1fr 10px 30px; column-gap:5px; align-items:center; }
 .brief-tag { font-size:7px; font-weight:800; letter-spacing:0; color:#A31621; white-space:nowrap; overflow:hidden; }
@@ -260,6 +261,7 @@ footer { height:32px; background:#0F1B3D; color:#FFFFFF; display:flex; flex-dire
       <div class="panel map-panel">
         <div class="panel-title"><span class="t qa-text" data-qa data-field="maptitle">THE DAY ON THE MAP</span><span class="r qa-text" data-qa data-field="mapcount">PINS 1&ndash;${nScenes}</span></div>
         <div id="map" data-pins="${pinIds}">${mapSvg}</div>
+        <div class="map-caption qa-text" data-qa data-field="mapcaption">PIN 2 IS GLOBAL &middot; PIN 3 MARKS THE ATLANTIC FLYBY</div>
       </div>
       <div class="panel also-panel">
         <div class="panel-title"><span class="t qa-text" data-qa data-field="alsotitle">ALSO ON 3 DECEMBER</span><span class="r qa-text" data-qa data-field="alsocount">${nBrief} IN BRIEF</span></div>

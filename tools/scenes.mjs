@@ -12,7 +12,7 @@
  * Scene list (13, matching data/2026-12-03.json):
  *   leads: building_strike, thermometer_2c, satellite_planet
  *   secondary: parliament_hemicycle, bar_trend, vote_scoreboard,
- *   passport_stamp, storm_flood_tents, mountain_landslide, chip_circuit,
+ *   passport_stamp, storm_flood_tents, mountain_landslide, quake_house,
  *   congo_exodus, train_diplomacy, airplane_aid
  * The top strip is kept clear for the number disc (top-left) and the fact
  * badge (top-right 90x22px clear zone).
@@ -111,6 +111,12 @@ const scenes = {
     }
     const lit = [[0.13, 0.55], [0.28, 0.62], [0.43, 0.55], [0.76, 0.57], [0.88, 0.64], [0.20, 0.72], [0.50, 0.72], [0.82, 0.72]];
     for (const [x, y] of lit) out += s.rect(x, y, 0.045, 0.09, GOLD, 'opacity="0.95"');
+    // ground-floor storefront entrance (reads as a shopping mall, not a slab)
+    out += s.rect(0.74, 0.72, 0.12, 0.14, "#2A3552");
+    out += s.poly([[0.72, 0.72], [0.88, 0.72], [0.80, 0.65]], GOLD);
+    out += s.rect(0.745, 0.74, 0.03, 0.12, PAPER, 'opacity="0.55"');
+    out += s.rect(0.825, 0.74, 0.03, 0.12, PAPER, 'opacity="0.55"');
+    out += s.rect(0.78, 0.74, 0.004, 0.12, PAPER);
     // BIG fire burst sitting ON the damaged roof (x ~0.65): glow halo first
     out += s.circle(0.65, 0.38, 0.15, ORANGE, 'opacity="0.35"');
     out += s.circle(0.65, 0.40, 0.11, ORANGE);
@@ -134,6 +140,18 @@ const scenes = {
     out += s.circle(0.32, 0.88, 0.028, INK);
     out += s.circle(0.41, 0.88, 0.028, INK);
     out += s.circle(0.36, 0.76, 0.02, GOLD);
+    // two parked cars on the forecourt (mall parking) — light bodies so they read on the dark facade,
+    // parked between the fire truck and the entrance so the doors stay visible
+    out += s.rect(0.53, 0.805, 0.10, 0.06, "#C8CCD4");
+    out += s.rect(0.555, 0.775, 0.06, 0.03, "#C8CCD4");
+    out += s.rect(0.56, 0.78, 0.04, 0.02, INK);
+    out += s.circle(0.555, 0.865, 0.013, INK);
+    out += s.circle(0.605, 0.865, 0.013, INK);
+    out += s.rect(0.645, 0.805, 0.10, 0.06, SAND);
+    out += s.rect(0.67, 0.775, 0.06, 0.03, SAND);
+    out += s.rect(0.675, 0.78, 0.04, 0.02, INK);
+    out += s.circle(0.67, 0.865, 0.013, INK);
+    out += s.circle(0.72, 0.865, 0.013, INK);
     // ground
     out += s.rect(0, 0.88, 1, 0.12, DARK);
     out += s.line(0, 0.88, 1, 0.88, GOLD, 0.012);
@@ -185,26 +203,35 @@ const scenes = {
     // stars
     const stars = [[0.08, 0.18], [0.16, 0.45], [0.24, 0.12], [0.36, 0.30], [0.52, 0.14], [0.62, 0.38], [0.88, 0.16], [0.94, 0.45], [0.45, 0.55]];
     for (const [x, y] of stars) out += s.circle(x, y, 0.012, "#FFFFFF", 'opacity="0.85"');
-    // Jupiter, right side, big
-    out += s.circle(0.80, 0.62, 0.30, "#D9A05B");
-    out += s.ellipse(0.80, 0.55, 0.26, 0.05, "#B97E3E");
-    out += s.ellipse(0.80, 0.66, 0.28, 0.05, "#E8C08A");
-    out += s.ellipse(0.80, 0.74, 0.24, 0.045, "#B97E3E");
-    out += s.ellipse(0.88, 0.70, 0.055, 0.035, RED);
+    // Jupiter, right side — smaller, bands clipped to the disc (no Saturn ring)
+    const jx = 0.82, jy = 0.60, jr = 0.26;
+    out += s.circle(jx, jy, jr, "#D9A05B");
+    const band = (dy, fry, col) => {
+      const chord = Math.sqrt(Math.max(0, jr * jr - dy * dy)) * (h / w); // half-width in w-units
+      out += s.ellipse(jx, jy + dy, chord, fry, col);
+    };
+    band(-0.16, 0.03, "#E8C08A");
+    band(-0.07, 0.045, "#B97E3E");
+    band(0.03, 0.045, "#E8C08A");
+    band(0.11, 0.035, "#B97E3E");
+    out += s.circle(0.88, 0.66, 0.045, RED); // red spot, a true circle inside the disc
     // gentle arc trajectory (no sine wave)
     out += s.path(
       `M ${(0.06 * w).toFixed(1)} ${(0.88 * h).toFixed(1)} ` +
       `Q ${(0.30 * w).toFixed(1)} ${(0.30 * h).toFixed(1)} ${(0.58 * w).toFixed(1)} ${(0.52 * h).toFixed(1)}`,
       "none", `stroke="${GOLD}" stroke-width="${(0.02 * h).toFixed(1)}" stroke-dasharray="${(0.05 * h).toFixed(1)} ${(0.03 * h).toFixed(1)}"`);
-    // spacecraft, 1.6x larger: body + two panels + dish
-    const bx = 0.34, by = 0.52;
-    out += s.poly([[bx - 0.02, by - 0.06], [bx + 0.05, by], [bx - 0.02, by + 0.06], [bx - 0.06, by + 0.03], [bx - 0.06, by - 0.03]], "#C8CCD4");
-    out += s.rect(bx - 0.14, by - 0.025, 0.09, 0.05, BLUE);
-    out += s.rect(bx + 0.05, by - 0.025, 0.09, 0.05, BLUE);
-    out += s.circle(bx + 0.015, by - 0.05, 0.025, GOLD);
-    // Earth sliver bottom-left
-    out += s.ellipse(0.10, 0.98, 0.16, 0.10, BLUE);
-    out += s.ellipse(0.10, 0.94, 0.16, 0.06, TEAL);
+    // spacecraft, 2.2x larger (the hero, not the planet): body + long gold-framed panels + dish
+    const bx = 0.34, by = 0.50;
+    out += s.poly([[bx - 0.03, by - 0.08], [bx + 0.06, by], [bx - 0.03, by + 0.08], [bx - 0.08, by + 0.04], [bx - 0.08, by - 0.04]], "#C8CCD4");
+    out += s.rect(bx - 0.20, by - 0.035, 0.13, 0.07, GOLD);
+    out += s.rect(bx - 0.195, by - 0.028, 0.12, 0.056, BLUE);
+    out += s.rect(bx + 0.06, by - 0.035, 0.13, 0.07, GOLD);
+    out += s.rect(bx + 0.065, by - 0.028, 0.12, 0.056, BLUE);
+    out += s.circle(bx + 0.015, by - 0.065, 0.032, GOLD);
+    // Earth limb bottom-left (departure point) — bigger, with atmosphere glow
+    out += s.ellipse(0.08, 1.04, 0.22, 0.13, BLUE);
+    out += s.ellipse(0.08, 0.99, 0.18, 0.08, TEAL);
+    out += s.arc(0.08, 1.00, 0.20, 0.11, 200, 340, SKY, 0.012);
     return out;
   },
 
@@ -227,22 +254,25 @@ const scenes = {
       `A ${(0.075 * w).toFixed(1)} ${(0.18 * h).toFixed(1)} 0 0 1 ${(0.575 * w).toFixed(1)} ${(0.72 * h).toFixed(1)} Z`,
       GOLD);
     out += s.rect(0.495, 0.545, 0.01, 0.05, GOLD);
-    // three flat hemicycle arcs (seat rows)
+    // three flat hemicycle arcs (seat rows) — thicker so the red outer row reads at 64px
     const rows = [
       { rx: 0.42, ry: 0.30, col: RED, dots: 9 },
       { rx: 0.34, ry: 0.23, col: BLUE, dots: 8 },
       { rx: 0.26, ry: 0.16, col: GOLD, dots: 7 },
     ];
     for (const row of rows) {
-      out += s.arc(0.5, 0.78, row.rx, row.ry, 180, 360, row.col, 0.022);
+      out += s.arc(0.5, 0.78, row.rx, row.ry, 180, 360, row.col, 0.03);
       for (let i = 0; i < row.dots; i++) {
         const a = 195 + (i * 150) / (row.dots - 1);
         const rad = (a * Math.PI) / 180;
         const cx = 0.5 + row.rx * Math.cos(rad);
         const cy = 0.78 + row.ry * Math.sin(rad);
-        out += s.circle(cx, cy, 0.016, row.col);
+        out += s.circle(cx, cy, 0.02, row.col);
       }
     }
+    // red flag on the dome (the red accent, visible at 64px) — drawn last so it sits over the arcs
+    out += s.rect(0.497, 0.44, 0.006, 0.11, INK);
+    out += s.poly([[0.503, 0.445], [0.555, 0.468], [0.503, 0.49]], RED);
     return out;
   },
 
@@ -295,9 +325,11 @@ const scenes = {
     out += s.line(0.62, 0.50, 0.86, 0.50, SLATE, 0.02);
     out += s.line(0.62, 0.60, 0.86, 0.60, SLATE, 0.02);
     out += s.line(0.62, 0.70, 0.78, 0.70, SLATE, 0.02);
-    // red wax seal
-    out += s.circle(0.64, 0.80, 0.055, RED);
-    out += s.circle(0.64, 0.80, 0.035, "#C03A45");
+    // red wax seal (the red accent) — larger, with ribbon tails
+    out += s.circle(0.66, 0.79, 0.07, RED);
+    out += s.circle(0.66, 0.79, 0.045, "#C03A45");
+    out += s.poly([[0.62, 0.84], [0.66, 0.84], [0.64, 0.93]], RED);
+    out += s.poly([[0.66, 0.84], [0.70, 0.84], [0.68, 0.93]], RED);
     // green vote check over the document
     out += s.path(
       `M ${(0.74 * w).toFixed(1)} ${(0.82 * h).toFixed(1)} ` +
@@ -391,6 +423,41 @@ const scenes = {
     out += s.poly([[0.75, 0.78], [0.805, 0.71], [0.86, 0.78]], SLATE);
     // ground
     out += s.rect(0, 0.86, 1, 0.14, "#4A5568");
+    return out;
+  },
+
+  /* Secondary 10 — Queensland quake. House with a quake crack +
+   * seismograph panel (red zigzag trace = the red accent). */
+  quake_house(s, w, h) {
+    let out = s.rect(0, 0, 1, 1, SKY);
+    // ground
+    out += s.rect(0, 0.80, 1, 0.20, SLATE);
+    // house: walls + slate roof + door + windows
+    out += s.rect(0.12, 0.48, 0.30, 0.32, SAND);
+    out += s.poly([[0.08, 0.48], [0.27, 0.26], [0.46, 0.48]], SLATE);
+    out += s.rect(0.24, 0.62, 0.06, 0.18, INK);
+    out += s.rect(0.16, 0.54, 0.06, 0.06, PAPER);
+    out += s.rect(0.34, 0.54, 0.06, 0.06, PAPER);
+    // quake crack down the wall
+    out += s.path(
+      `M ${(0.19 * w).toFixed(1)} ${(0.50 * h).toFixed(1)} ` +
+      `L ${(0.21 * w).toFixed(1)} ${(0.58 * h).toFixed(1)} ` +
+      `L ${(0.18 * w).toFixed(1)} ${(0.64 * h).toFixed(1)} ` +
+      `L ${(0.21 * w).toFixed(1)} ${(0.72 * h).toFixed(1)}`,
+      "none", `stroke="${INK}" stroke-width="${(0.012 * h).toFixed(1)}"`);
+    // seismograph panel (right): paper on an ink border, red zigzag trace
+    out += s.rect(0.575, 0.365, 0.35, 0.41, INK);
+    out += s.rect(0.58, 0.37, 0.34, 0.40, PAPER);
+    out += s.path(
+      `M ${(0.60 * w).toFixed(1)} ${(0.57 * h).toFixed(1)} ` +
+      `L ${(0.64 * w).toFixed(1)} ${(0.49 * h).toFixed(1)} ` +
+      `L ${(0.68 * w).toFixed(1)} ${(0.63 * h).toFixed(1)} ` +
+      `L ${(0.72 * w).toFixed(1)} ${(0.51 * h).toFixed(1)} ` +
+      `L ${(0.76 * w).toFixed(1)} ${(0.61 * h).toFixed(1)} ` +
+      `L ${(0.80 * w).toFixed(1)} ${(0.53 * h).toFixed(1)} ` +
+      `L ${(0.84 * w).toFixed(1)} ${(0.59 * h).toFixed(1)} ` +
+      `L ${(0.88 * w).toFixed(1)} ${(0.55 * h).toFixed(1)}`,
+      "none", `stroke="${RED}" stroke-width="${(0.025 * h).toFixed(1)}" stroke-linejoin="round"`);
     return out;
   },
 
