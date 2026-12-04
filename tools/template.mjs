@@ -70,7 +70,7 @@ function leadCard(s) {
 }
 
 function secondaryCard(s) {
-  const scene = renderScene(s.scene, 243, 64);
+  const scene = renderScene(s.scene, 193, 64);
   return `<article class="card seccard" data-story="${s.id}" data-headline="${esc(s.headline)}" data-date="${s.event_date}">
   <div class="scene">${scene}
     <span class="num qa-num" data-qa data-field="num">${s.id}</span>
@@ -106,8 +106,8 @@ export function buildHTML(data, land) {
   }).join("");
 
   const leads = data.leads.map(leadCard).join("");
-  const secRow1 = data.secondary.slice(0, 4).map(secondaryCard).join("");
-  const secRow2 = data.secondary.slice(4, 8).map(secondaryCard).join("");
+  const secRow1 = data.secondary.slice(0, 5).map(secondaryCard).join("");
+  const secRow2 = data.secondary.slice(5, 10).map(secondaryCard).join("");
 
   const briefRows = data.brief.map((b) => {
     const dot = b.status === "CLAIM"
@@ -213,7 +213,7 @@ header { height:98px; background:#0F1B3D; color:#FFFFFF; display:flex; flex-dire
 .panel-title .t { font-size:9px; font-weight:800; letter-spacing:0.8px; color:#0F1B3D; }
 .panel-title .r { font-size:8px; font-weight:600; letter-spacing:0.5px; color:#4A5568; }
 .map-panel svg { margin-top:4px; display:block; }
-.brief-grid { margin-top:4px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(9, 17px); grid-auto-flow:column; column-gap:12px; }
+.brief-grid { margin-top:4px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(8, 17px); grid-auto-flow:column; column-gap:12px; }
 .brief-row { height:17px; display:grid; grid-template-columns:46px 1fr 10px 30px; column-gap:5px; align-items:center; }
 .brief-tag { font-size:7px; font-weight:800; letter-spacing:0; color:#A31621; white-space:nowrap; overflow:hidden; }
 .brief-text { font-size:9.5px; line-height:12px; color:#2A3242; white-space:nowrap; overflow:hidden; }
@@ -382,7 +382,7 @@ window.__runQA = function () {
   // (5) count consistency
   var countsEl = document.getElementById("header-counts");
   var countsOk = countsEl && countsEl.textContent.indexOf("29 SOURCED STORIES") >= 0 &&
-    countsEl.textContent.indexOf("11 DRAWN SCENES") >= 0;
+    countsEl.textContent.indexOf("13 DRAWN SCENES") >= 0;
   var regionsNum = -1;
   if (countsEl) {
     var rIdx = countsEl.textContent.indexOf(" REGIONS");
@@ -395,8 +395,8 @@ window.__runQA = function () {
   var claimDots = document.querySelectorAll('.brief-dot[data-status="CLAIM"]').length;
   var legendClaim = Array.from(document.querySelectorAll(".legend-item")).some(function (e) { return e.textContent.indexOf("CLAIM") >= 0; });
   check("claim_present", claimDots >= 1 && legendClaim, claimDots + " CLAIM brief dots, legend CLAIM: " + legendClaim);
-  check("brief_dots", document.querySelectorAll(".brief-dot").length === 18,
-    document.querySelectorAll(".brief-dot").length + " brief dots (want 18)");
+  check("brief_dots", document.querySelectorAll(".brief-dot").length === 16,
+    document.querySelectorAll(".brief-dot").length + " brief dots (want 16)");
   var rowHeights = new Set(Array.from(document.querySelectorAll(".brief-row")).map(function (r) { return Math.round(r.getBoundingClientRect().height); }));
   check("brief_rows_aligned", rowHeights.size === 1 && rowHeights.has(17),
     "brief row heights: " + Array.from(rowHeights).join(","));
@@ -425,7 +425,7 @@ window.__runQA = function () {
   var pinIds = (document.getElementById("map").getAttribute("data-pins") || "").split(",").map(Number).sort(function (a, b) { return a - b; });
   check("map_pins_match_cards", JSON.stringify(pinIds) === JSON.stringify(cardIds),
     "pins " + pinIds.join(",") + " vs cards " + cardIds.join(","));
-  check("brief_count_18", document.querySelectorAll(".brief-row").length === 18,
+  check("brief_count_16", document.querySelectorAll(".brief-row").length === 16,
     document.querySelectorAll(".brief-row").length + " brief rows");
   // (5b) content must stay inside its own panel/band: a later-painted band
   // (excluded strip, footer) can silently cover an overflowing panel, so

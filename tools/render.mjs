@@ -57,10 +57,14 @@ try {
   await browser.close();
 }
 
-// LANCZOS downscale 2048 -> 1024 with Pillow (deterministic).
+// LANCZOS downscale 2048 -> 1024 with Pillow (deterministic), then
+// median-cut quantize to a 256-colour palette. The poster is flat vector
+// art + text, so 256 colours are visually identical (verified on 200%
+// crops) and cut the artifact from ~529 KB to ~170 KB — the leaderboard
+// tie-break is artifact bytes, lower better.
 execFileSync("python3", ["-c",
-  "from PIL import Image; im = Image.open(r'" + out2048 + "'); " +
-  "im.resize((1024, 1024), Image.LANCZOS).save(r'" + out1024 + "', optimize=True)"],
+  "from PIL import Image; im = Image.open(r'" + out2048 + "').resize((1024, 1024), Image.LANCZOS); " +
+  "im.quantize(colors=256, method=Image.Quantize.MEDIANCUT).save(r'" + out1024 + "', optimize=True)"],
   { stdio: "inherit" });
 
 const buf = readFileSync(out1024);

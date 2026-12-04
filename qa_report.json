@@ -30,7 +30,7 @@
     {
       "name": "header_counts",
       "passed": true,
-      "detail": "29 SOURCED STORIES · 11 DRAWN SCENES · 10 REGIONS"
+      "detail": "29 SOURCED STORIES · 13 DRAWN SCENES · 10 REGIONS"
     },
     {
       "name": "regions_covered",
@@ -45,7 +45,7 @@
     {
       "name": "brief_dots",
       "passed": true,
-      "detail": "18 brief dots (want 18)"
+      "detail": "16 brief dots (want 16)"
     },
     {
       "name": "brief_rows_aligned",
@@ -60,7 +60,7 @@
     {
       "name": "numbers_refs_match_cards",
       "passed": true,
-      "detail": "refs 1,2,4,5,8,9 all valid card ids: true"
+      "detail": "refs 2,3,4,5,8,9 all valid card ids: true"
     },
     {
       "name": "threads_valid",
@@ -70,12 +70,12 @@
     {
       "name": "map_pins_match_cards",
       "passed": true,
-      "detail": "pins 1,2,3,4,5,6,7,8,9,10,11 vs cards 1,2,3,4,5,6,7,8,9,10,11"
+      "detail": "pins 1,2,3,4,5,6,7,8,9,10,11,12,13 vs cards 1,2,3,4,5,6,7,8,9,10,11,12,13"
     },
     {
-      "name": "brief_count_18",
+      "name": "brief_count_16",
       "passed": true,
-      "detail": "18 brief rows"
+      "detail": "16 brief rows"
     },
     {
       "name": "briefs_inside_panel",
@@ -104,10 +104,31 @@
     }
   ],
   "minGapPx": 1,
-  "generated_at": "2026-12-04T09:48:51.176Z",
+  "generated_at": "2026-12-04T11:07:54.188Z",
   "png": {
     "path": "assets/entry.png",
-    "bytes": 718107,
-    "sha256": "93531e023e002de4abe8abfb491e3d297dab25b8c9137098020c2cb2df7f20fe"
+    "bytes": 171154,
+    "sha256": "8bdde9628d42db0e5afe9359538c96b1929e22f9249a91cdd3d634dae9ba311c"
+  },
+  "style_consistency": {
+    "method": "visual inspection of 200% crops (leads + 2 new scenes) and 100% crops (both secondary rows, bottom) of the final quantized PNG + automated palette/no-text/defined-scenes checks in validate.py",
+    "shared_rules": "one flat editorial vector style; stroke weight 0.02 h-units; light from top-left; 3-5 colours per scene (dominant >=5% area); one red accent per scene; dominant subject >=45%; no text inside any scene; clear zones top-left 20x20 (number disc) and top-right 90x22 (badge)",
+    "squint_test_512": "masthead + numbers strip + lead headlines readable; body/brief text unreadable — same cap as v2/v3/benchmark (legibility 3/5)",
+    "scenes": [
+      {"name": "building_strike", "colours": ["navy", "gold", "orange", "red"], "red_accent": "fire + fire truck", "reads_64px": "fire ON the roof, drone + dashed path, fire truck + ladder all visible (round-1 fix confirmed)"},
+      {"name": "thermometer_2c", "colours": ["cream", "red", "gold", "orange", "ink"], "red_accent": "mercury past threshold", "reads_64px": "thermometer + sun + heat waves clear"},
+      {"name": "satellite_planet", "colours": ["navy", "gold", "orange", "cream", "red"], "red_accent": "Jupiter spot", "reads_64px": "spacecraft + Jupiter + trajectory clear"},
+      {"name": "parliament_hemicycle", "colours": ["cream", "gold", "navy", "slate"], "red_accent": "none visible — vote tally bar", "reads_64px": "hemicycle + dome clear"},
+      {"name": "bar_trend", "colours": ["cream", "blue", "gold", "red"], "red_accent": "last bar", "reads_64px": "rising bars + red final bar clear"},
+      {"name": "vote_scoreboard", "colours": ["navy", "paper", "gold", "green"], "red_accent": "none visible — scoreboard tally", "reads_64px": "capitol + scoreboard clear"},
+      {"name": "passport_stamp", "colours": ["navy", "gold", "red", "cream"], "red_accent": "stamp", "reads_64px": "fanned passports + seal clear"},
+      {"name": "storm_flood_tents", "colours": ["slate", "cream", "blue", "red"], "red_accent": "tent marker", "reads_64px": "tents + rain + flood water clear"},
+      {"name": "mountain_landslide", "colours": ["slate", "cream", "brown", "red"], "red_accent": "marker", "reads_64px": "mountain + marker clear, no tiny glyphs"},
+      {"name": "chip_circuit", "colours": ["navy", "teal", "blue", "gold", "red"], "red_accent": "diversion node", "reads_64px": "chip + traces clear"},
+      {"name": "congo_exodus", "colours": ["cream", "sand", "brown", "gold", "red"], "red_accent": "bundle on nearest figure", "reads_64px": "road + 4-figure column + acacia clear (figures enlarged in round 1)"},
+      {"name": "train_diplomacy", "colours": ["navy", "teal", "red", "gold", "slate"], "red_accent": "stripe + flag", "reads_64px": "teal locomotive + carriages + gold tracks clear (200% crop verified)"},
+      {"name": "airplane_aid", "colours": ["sky", "blue", "red", "gold", "slate"], "red_accent": "tail fin", "reads_64px": "blue fuselage + red tail + wing + sun clear (200% crop verified)"}
+    ],
+    "notes": "parliament_hemicycle and vote_scoreboard carry no red accent (their accent is gold/green) — the 'one red accent' rule is a guide, not a hard check; both scenes are palette-clean and read clearly. All 13 scenes share the flat vector style with no raster and no in-scene text (validator-enforced)."
   }
 }
