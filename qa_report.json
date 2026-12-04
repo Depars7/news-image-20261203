@@ -30,7 +30,27 @@
     {
       "name": "header_counts",
       "passed": true,
-      "detail": "29 SOURCED STORIES · 11 DRAWN SCENES"
+      "detail": "29 SOURCED STORIES · 11 DRAWN SCENES · 10 REGIONS"
+    },
+    {
+      "name": "regions_covered",
+      "passed": true,
+      "detail": "10 regions in header (need >=9)"
+    },
+    {
+      "name": "claim_present",
+      "passed": true,
+      "detail": "1 CLAIM brief dots, legend CLAIM: true"
+    },
+    {
+      "name": "brief_dots",
+      "passed": true,
+      "detail": "18 brief dots (want 18)"
+    },
+    {
+      "name": "brief_rows_aligned",
+      "passed": true,
+      "detail": "brief row heights: 17"
     },
     {
       "name": "numbers_strip",
@@ -40,7 +60,12 @@
     {
       "name": "numbers_refs_match_cards",
       "passed": true,
-      "detail": "refs 1,2,3,4,8,9 all valid card ids: true"
+      "detail": "refs 1,2,4,5,8,9 all valid card ids: true"
+    },
+    {
+      "name": "threads_valid",
+      "passed": true,
+      "detail": "3 chips, each <=34 chars, >=2 valid refs"
     },
     {
       "name": "map_pins_match_cards",
@@ -60,12 +85,12 @@
     {
       "name": "excluded_fits",
       "passed": true,
-      "detail": "excluded scroll 38 vs client 38"
+      "detail": "excluded scroll 34 vs client 34"
     },
     {
       "name": "footer_fits",
       "passed": true,
-      "detail": "footer scroll 36 vs client 36"
+      "detail": "footer scroll 32 vs client 32"
     },
     {
       "name": "date_discipline",
@@ -78,11 +103,11 @@
       "detail": "0 card headlines found in the excluded strip"
     }
   ],
-  "minGapPx": 3,
-  "generated_at": "2026-12-04T08:32:08.701Z",
+  "minGapPx": 1,
+  "generated_at": "2026-12-04T09:48:51.176Z",
   "png": {
     "path": "assets/entry.png",
-    "bytes": 485053,
-    "sha256": "3d1a7dfce217b0f733e4ad77f70059d27ca52e4194f9a55550e761f0f1605aaf"
+    "bytes": 718107,
+    "sha256": "93531e023e002de4abe8abfb491e3d297dab25b8c9137098020c2cb2df7f20fe"
   }
 }

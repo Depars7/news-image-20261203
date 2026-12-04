@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Validate the data file for the 3 Dec 2026 news poster (rebuild: HTML+Chromium).
+"""Validate the data file for the 3 Dec 2026 news poster v3 (HTML+Chromium).
 
-Enforces the copy budgets and discipline rules from the rebuild brief:
+Enforces the copy budgets and discipline rules from the v3 brief:
   - volume: 3 leads + 8 secondary + 18 brief = 29 stories, 11 scenes
   - lead: headline <=62, summary <=120, why <=100 chars
-  - secondary: headline <=48, summary <=72, badge <=14 chars
+  - secondary: headline <=48, summary <=80 (1 number + 1 context), badge <=14 chars,
+    bold key number must appear verbatim inside the summary
   - numbers label <=52 chars; brief text <=46 chars; excluded item <=42 chars
   - sources: <=2 per card, <=28 chars total (joined with ' . ')
   - date discipline: every event_date == 2026-12-03
   - ids unique and contiguous 1..11 across leads+secondary; map pins == card ids
+  - coverage: >=9 of the 10 named regions (a "Global" region does not count
+    toward the 10, but its story still counts as a story)
+  - >=1 honest CLAIM (dashed-red status) among leads+secondary+brief
+  - threads: exactly 3 chips, each <=34 chars, >=2 refs, refs valid card ids
+  - every scene must exist in tools/scenes.json and its file must exist
 Usage: python3 validate.py [data_file]
 Exit code 0 when all checks pass, 1 otherwise.
 """
@@ -17,7 +23,10 @@ import sys
 from pathlib import Path
 
 DATE_ISO = "2026-12-03"
-STATUSES = {"CONFIRMED", "OFFICIAL", "REPORTED"}
+STATUSES = {"CONFIRMED", "OFFICIAL", "REPORTED", "CLAIM"}
+REGIONS_10 = ["Europe", "Middle East", "Africa", "South Asia", "East Asia",
+              "SE Asia/Oceania", "North America", "Latin America",
+              "Space/Science", "Markets/Economy"]
 
 
 def fail(errors, msg):
@@ -41,8 +50,8 @@ def check(data, errors):
         fail(errors, f"brief: expected 18, got {len(brief)}")
     if len(numbers) != 6:
         fail(errors, f"numbers: expected 6, got {len(numbers)}")
-    if len(excluded) > 5:
-        fail(errors, f"excluded: expected <=5, got {len(excluded)}")
+    if len(excluded) > 4:
+        fail(errors, f"excluded: expected <=4, got {len(excluded)}")
     total = len(leads) + len(secondary) + len(brief)
     if total != 29:
         fail(errors, f"total stories: expected 29, got {total}")
@@ -61,8 +70,36 @@ def check(data, errors):
 
     # --- meta counts (header computed from data; meta must agree) ---
     counts = data["meta"]["counts"]
-    if counts != {"briefs": 18, "scenes": 11, "stories": 29}:
+    if counts != {"briefs": 18, "regions": 10, "scenes": 11, "stories": 29}:
         fail(errors, f"meta counts mismatch: {counts}")
+
+    # --- coverage: >=9 of the 10 named regions (Global does not count) ---
+    covered = {s.get("region") for s in leads + secondary + brief} & set(REGIONS_10)
+    if len(covered) < 9:
+        fail(errors, f"coverage: only {len(covered)}/10 regions: {sorted(covered)}")
+    for s in leads + secondary + brief:
+        r = s.get("region")
+        if r not in REGIONS_10 and r != "Global":
+            fail(errors, f"story {s.get('id', '?')} bad region {r!r}")
+
+    # --- >=1 honest CLAIM ---
+    n_claim = sum(1 for s in leads + secondary + brief if s.get("status") == "CLAIM")
+    if n_claim < 1:
+        fail(errors, "no CLAIM item (need >=1 honest claim)")
+
+    # --- threads: 3 chips, <=34 chars, >=2 refs, refs valid card ids ---
+    threads = data["meta"].get("threads", [])
+    if len(threads) != 3:
+        fail(errors, f"threads: expected 3, got {len(threads)}")
+    card_ids_all = [s["id"] for s in leads + secondary]
+    for i, t in enumerate(threads):
+        if len(t["text"]) > 34:
+            fail(errors, f"threads[{i}] text {len(t['text'])}>34: {t['text']!r}")
+        if len(t["refs"]) < 2:
+            fail(errors, f"threads[{i}] has {len(t['refs'])} refs (need >=2)")
+        for r in t["refs"]:
+            if r not in card_ids_all:
+                fail(errors, f"threads[{i}] ref {r} not a card id")
 
     # --- leads ---
     for s in leads:
@@ -91,8 +128,13 @@ def check(data, errors):
         if n > 48:
             fail(errors, f"secondary {s['id']} headline {n}>48: {s['headline']!r}")
         n = len(s["summary"])
-        if n > 72:
-            fail(errors, f"secondary {s['id']} summary {n}>72: {s['summary']!r}")
+        if n > 80:
+            fail(errors, f"secondary {s['id']} summary {n}>80: {s['summary']!r}")
+        bold = s.get("bold", "")
+        if not bold:
+            fail(errors, f"secondary {s['id']} missing bold key number")
+        elif bold not in s["summary"]:
+            fail(errors, f"secondary {s['id']} bold {bold!r} not in summary")
         n = len(s["badge"])
         if n > 14:
             fail(errors, f"secondary {s['id']} badge {n}>14: {s['badge']!r}")
@@ -126,10 +168,22 @@ def check(data, errors):
         if len(e["text"]) > 42:
             fail(errors, f"excluded[{i}] text {len(e['text'])}>42: {e['text']!r}")
 
-    # --- scene names unique per card, 11 distinct scenes ---
+    # --- scene names unique per card, 11 distinct scenes, all in registry ---
     scenes = [s["scene"] for s in leads + secondary]
     if len(set(scenes)) != 11:
         fail(errors, f"expected 11 distinct scenes, got {len(set(scenes))}: {scenes}")
+    registry_path = Path(__file__).parent / "scenes.json"
+    if not registry_path.exists():
+        fail(errors, "tools/scenes.json missing")
+    else:
+        registry = json.loads(registry_path.read_text())
+        for name in scenes:
+            if name not in registry:
+                fail(errors, f"scene {name!r} not in tools/scenes.json")
+            else:
+                f = Path(__file__).parent.parent / registry[name]["file"]
+                if not f.exists():
+                    fail(errors, f"scene file missing: {registry[name]['file']}")
 
 
 def main():
@@ -143,7 +197,8 @@ def main():
             print("  - " + e)
         return 1
     print("VALIDATION OK: 3 leads + 8 secondary + 18 brief = 29 stories, 11 scenes, "
-          "6 numbers, 5 excluded; all copy budgets and date rules pass.")
+          "6 numbers, 4 excluded; coverage 10/10 regions, >=1 CLAIM, 3 threads, "
+          "all copy budgets and date rules pass.")
     return 0
 
 

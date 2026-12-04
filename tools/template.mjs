@@ -1,26 +1,40 @@
 /**
- * HTML+CSS template for the News Image 3 Dec 2026 rebuild.
+ * HTML+CSS template for the News Image 3 Dec 2026 v3 (HTML+Chromium).
  * Fixed 1024x1024 page, flex/grid flow layout (no hard-coded absolute
- * positions inside cards), inline SVG scenes, local OFL fonts.
+ * positions inside cards), Agnes scene illustrations, local OFL fonts.
  * Vertical budget (must sum to 1024):
- *   header 86 + gap 8 + numbers 54 + gap 8 + leads 248 + gap 8 +
- *   secondary 328 (2x160 + 8) + gap 8 + bottom 192 + gap 8 +
- *   excluded 40 + gap 8 + footer 36 = 1024
+ *   header 98 + gap 8 + numbers 54 + gap 8 + leads 248 + gap 8 +
+ *   secondary 328 (2x160 + 8) + gap 8 + bottom 188 + gap 8 +
+ *   excluded 36 + gap 8 + footer 32 = 1024
  * NOTE (spec conflict, resolved): the brief asks for a 44px masthead title
- * AND an 86px header band AND >=8px clear space below the title descenders
- * AND >=8px above the bottom red rule. Those four cannot all hold:
- * Playfair's natural leading is ~1.25x, so a 44px title needs a 55px line
- * box, and 44px + kicker + subtitle + 2x8px gaps = 90px in an 86px band.
- * The title is 36px with a 46px line box; the title is all caps (no
- * descenders), the title-to-subtitle gap is 7px and the subtitle-to-rule
- * gap is 5px (was 0px in r1). The QA script measures the real band
- * positions. Headline line-heights are likewise set to Playfair's natural
- * leading (lead 25px, secondary 18px) so no headline is ever clipped.
+ * AND a 98px header band that now also holds the THREADS OF THE DAY chip
+ * row AND >=8px clear space below the title descenders AND >=8px above
+ * the bottom red rule. Those cannot all hold: Playfair's natural leading
+ * is ~1.25x, so a 44px title needs a 55px line box, and 44px + kicker +
+ * subtitle + chips + 3x gaps = 111px in a 98px band. The title stays
+ * 36px with a 44px line box; the title is all caps (no descenders), the
+ * title-to-subtitle gap is 4px and the subtitle-to-chips gap is 4px.
+ * The QA script measures the real band positions. Headline line-heights
+ * are likewise set to Playfair's natural leading (lead 25px, secondary
+ * 18px) so no headline is ever clipped.
+ * v3 changes vs v2: header 86->98 (threads row), bottom 192->188,
+ * excluded 40->36, footer 36->32; secondary scene 60->64, text 96;
+ * brief rows gain a 6px status dot; CLAIM status (dashed red) added.
  */
 import { renderScene } from "./scenes.mjs";
 import { renderMap, loadLand } from "./map.mjs";
 
-const STATUS_COLOR = { CONFIRMED: "#2E7D5B", OFFICIAL: "#2E5A88", REPORTED: "#B7791F" };
+const STATUS_COLOR = { CONFIRMED: "#2E7D5B", OFFICIAL: "#2E5A88", REPORTED: "#B7791F", CLAIM: "#A31621" };
+// CLAIM is rendered as a dashed red ring (dot / legend), never a solid pill.
+const REGIONS_10 = ["Europe", "Middle East", "Africa", "South Asia", "East Asia",
+  "SE Asia/Oceania", "North America", "Latin America", "Space/Science", "Markets/Economy"];
+
+function boldSummary(s) {
+  const text = esc(s.summary);
+  if (!s.bold) return text;
+  const b = esc(s.bold);
+  return text.replace(b, `<b>${b}</b>`);
+}
 
 export const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -56,7 +70,7 @@ function leadCard(s) {
 }
 
 function secondaryCard(s) {
-  const scene = renderScene(s.scene, 243, 60);
+  const scene = renderScene(s.scene, 243, 64);
   return `<article class="card seccard" data-story="${s.id}" data-headline="${esc(s.headline)}" data-date="${s.event_date}">
   <div class="scene">${scene}
     <span class="num qa-num" data-qa data-field="num">${s.id}</span>
@@ -65,7 +79,7 @@ function secondaryCard(s) {
   <div class="body" data-qa data-field="body">
     <div class="tagrow"><span class="tag qa-text" data-qa data-field="tag" data-story="${s.id}">${esc(s.category)}</span>${pill(s.status, true)}</div>
     <h3 class="headline qa-text" data-qa data-field="headline" data-story="${s.id}">${esc(s.headline)}</h3>
-    <p class="summary qa-text" data-qa data-field="summary" data-story="${s.id}">${esc(s.summary)}</p>
+    <p class="summary qa-text" data-qa data-field="summary" data-story="${s.id}">${boldSummary(s)}</p>
     <div class="sources qa-text" data-qa data-field="sources" data-story="${s.id}">${esc(s.source_short)}</div>
   </div>
 </article>`;
@@ -76,6 +90,12 @@ export function buildHTML(data, land) {
   const nStories = data.leads.length + data.secondary.length + data.brief.length;
   const nScenes = data.leads.length + data.secondary.length;
   const nBrief = data.brief.length;
+  const coveredRegions = [...new Set([...data.leads, ...data.secondary, ...data.brief].map((s) => s.region))].filter((r) => REGIONS_10.includes(r));
+  const nRegions = coveredRegions.length;
+  const threads = (meta.threads || []).map((t) => {
+    const refs = t.refs.map((r) => `<span class="chip-ref">${r}</span>`).join("");
+    return `<span class="chip qa-text" data-qa data-field="chip" data-refs="${t.refs.join(",")}"><span class="chip-text">${esc(t.text)}</span>${refs}</span>`;
+  }).join("");
 
   const numbers = data.numbers.map((n) => {
     const [num, unit] = splitValue(n.value);
@@ -89,18 +109,26 @@ export function buildHTML(data, land) {
   const secRow1 = data.secondary.slice(0, 4).map(secondaryCard).join("");
   const secRow2 = data.secondary.slice(4, 8).map(secondaryCard).join("");
 
-  const briefRows = data.brief.map((b) => `<div class="brief-row" data-date="${b.event_date}">
+  const briefRows = data.brief.map((b) => {
+    const dot = b.status === "CLAIM"
+      ? `<span class="brief-dot brief-dot-claim" data-status="CLAIM"></span>`
+      : `<span class="brief-dot" data-status="${b.status}" style="background:${STATUS_COLOR[b.status]}"></span>`;
+    return `<div class="brief-row" data-date="${b.event_date}">
       <span class="brief-tag qa-text" data-qa data-field="brieftag">${esc(b.tag)}</span>
       <span class="brief-text qa-text" data-qa data-field="brieftext">${esc(b.text)}</span>
+      ${dot}
       <span class="brief-src qa-text" data-qa data-field="briefsrc">${esc(b.source_code)}</span>
-    </div>`).join("");
+    </div>`;
+  }).join("");
 
-  const mapSvg = renderMap(land, data.map_pins, 288, 162);
+  const mapSvg = renderMap(land, data.map_pins, 288, 160);
   const pinIds = data.map_pins.map((p) => p.story_id).join(",");
   const excludedItems = data.excluded.map((e) => esc(e.text)).join(" &nbsp;·&nbsp; ");
   const usedStatuses = [...new Set([...data.leads, ...data.secondary, ...data.brief].map((s) => s.status))];
-  const legend = usedStatuses.map((st) =>
-    `<span class="legend-item"><span class="legend-dot" style="background:${STATUS_COLOR[st]}"></span>${st}</span>`).join("");
+  const legend = usedStatuses.map((st) => {
+    if (st === "CLAIM") return `<span class="legend-item"><span class="legend-dot legend-dot-claim"></span>${st}</span>`;
+    return `<span class="legend-item"><span class="legend-dot" style="background:${STATUS_COLOR[st]}"></span>${st}</span>`;
+  }).join("");
 
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -116,19 +144,23 @@ body { font-family:'Inter', sans-serif; background:#F6F3EC; color:#0F1B3D; font-
 .page { width:1024px; height:1024px; display:flex; flex-direction:column; gap:0; background:#F6F3EC; }
 .content { padding:0 14px; display:flex; flex-direction:column; gap:8px; }
 
-/* ---------- header (0-86) ---------- */
-header { height:86px; background:#0F1B3D; color:#FFFFFF; display:flex; flex-direction:row; justify-content:space-between; align-items:flex-start; padding:2px 14px 0; flex:none; }
+/* ---------- header (0-98) ---------- */
+header { height:98px; background:#0F1B3D; color:#FFFFFF; display:flex; flex-direction:row; justify-content:space-between; align-items:flex-start; padding:2px 14px 0; flex:none; }
 .header-left { display:flex; flex-direction:column; }
 .kicker { font-size:10px; font-weight:700; letter-spacing:2.5px; color:#B8955A; line-height:11px; }
-.masthead { font-family:'Playfair Display', serif; font-weight:800; font-size:36px; line-height:47px; margin-top:1px; color:#FFFFFF; }
-.subtitle { font-size:12px; line-height:14px; margin-top:7px; color:#D8D2C4; }
+.masthead { font-family:'Playfair Display', serif; font-weight:800; font-size:36px; line-height:46px; margin-top:1px; color:#FFFFFF; }
+.subtitle { font-size:12px; line-height:13px; margin-top:4px; color:#D8D2C4; }
+.threads { display:flex; flex-direction:row; gap:6px; margin-top:4px; }
+.chip { display:inline-flex; flex-direction:row; align-items:center; gap:4px; border:1px solid #B8955A; border-radius:9px; padding:2px 7px 2px 8px; white-space:nowrap; }
+.chip-text { font-size:8.5px; font-weight:800; letter-spacing:1px; color:#B8955A; line-height:11px; }
+.chip-ref { width:11px; height:11px; border-radius:50%; background:#B8955A; color:#0F1B3D; font-size:7.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; line-height:11px; }
 .header-right { display:flex; flex-direction:column; align-items:flex-end; gap:4px; padding-top:6px; }
 .header-right .counts { font-size:10px; font-weight:700; letter-spacing:1px; color:#B8955A; line-height:12px; }
 .header-right .counts2 { font-size:10px; font-weight:600; letter-spacing:1px; color:#D8D2C4; line-height:12px; }
 .rule-gap { height:8px; flex:none; }
 .rule-gap .rule { height:2px; background:#A31621; }
 
-/* ---------- numbers strip (94-148) ---------- */
+/* ---------- numbers strip (106-160) ---------- */
 .numbers { height:54px; display:flex; flex-direction:row; background:#FFFFFF; border:1px solid #D8D2C4; border-radius:4px; flex:none; }
 .num-cell { flex:1; padding:1px 6px 1px; display:flex; flex-direction:column; border-right:1px solid #E4DFD2; min-width:0; }
 .num-cell:last-child { border-right:none; }
@@ -145,20 +177,21 @@ header { height:86px; background:#0F1B3D; color:#FFFFFF; display:flex; flex-dire
 .card { background:#FFFFFF; border:1px solid #D8D2C4; border-radius:4px; overflow:hidden; display:flex; flex-direction:column; flex:1; min-width:0; }
 .scene { position:relative; flex:none; }
 .scene svg { display:block; }
+.scene img { display:block; }
 .lead .scene { height:96px; }
-.secondary .scene { height:60px; }
+.secondary .scene { height:64px; }
 .num { position:absolute; top:6px; left:6px; width:20px; height:20px; border-radius:50%; background:#0F1B3D; color:#FFFFFF; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; border:1.5px solid #FFFFFF; }
 .secondary .num { width:18px; height:18px; font-size:9px; top:6px; left:6px; }
 .badge { position:absolute; top:6px; right:6px; background:#A31621; color:#FFFFFF; font-size:9px; font-weight:800; letter-spacing:0.5px; padding:3px 7px; border-radius:2px; white-space:nowrap; }
 .secondary .badge { font-size:8px; padding:2px 6px; top:6px; right:6px; }
 .body { flex:1; display:flex; flex-direction:column; min-height:0; }
 .lead .body { padding:7px 10px 6px; gap:3px; }
-.secondary .body { padding:6px 8px; gap:3px; }
+.secondary .body { padding:2px 8px 6px; gap:1px; }
 .tagrow { display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:6px; }
 .tag { font-size:11px; font-weight:800; letter-spacing:0.8px; color:#A31621; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .secondary .tag { font-size:8px; letter-spacing:0.5px; }
 .pill { font-size:8px; font-weight:700; letter-spacing:0.5px; color:#FFFFFF; padding:2px 6px; border-radius:8px; white-space:nowrap; flex:none; }
-.pill.small { font-size:7.5px; padding:2px 5px; }
+.pill.small { font-size:7.5px; padding:1px 5px; }
 .headline { font-family:'Playfair Display', serif; font-weight:700; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .lead .headline { font-size:19px; line-height:normal; }
 .secondary .headline { font-size:14px; line-height:normal; }
@@ -169,10 +202,10 @@ header { height:86px; background:#0F1B3D; color:#FFFFFF; display:flex; flex-dire
 .why-label { font-size:7.5px; font-weight:800; letter-spacing:1px; color:#A31621; line-height:9px; }
 .why-text { font-size:10px; line-height:normal; color:#2A3242; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .sources { font-size:8.5px; font-weight:600; letter-spacing:0.3px; color:#4A5568; line-height:10px; margin-top:auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.secondary .sources { font-size:8px; }
+.secondary .sources { font-size:8px; line-height:9px; }
 
-/* ---------- bottom (748-940) ---------- */
-.bottom { height:192px; display:flex; flex-direction:row; gap:8px; flex:none; }
+/* ---------- bottom (760-948) ---------- */
+.bottom { height:188px; display:flex; flex-direction:row; gap:8px; flex:none; }
 .panel { background:#FFFFFF; border:1px solid #D8D2C4; border-radius:4px; display:flex; flex-direction:column; min-width:0; }
 .map-panel { width:300px; padding:6px; flex:none; }
 .also-panel { flex:1; padding:8px 10px; }
@@ -181,22 +214,25 @@ header { height:86px; background:#0F1B3D; color:#FFFFFF; display:flex; flex-dire
 .panel-title .r { font-size:8px; font-weight:600; letter-spacing:0.5px; color:#4A5568; }
 .map-panel svg { margin-top:4px; display:block; }
 .brief-grid { margin-top:4px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(9, 17px); grid-auto-flow:column; column-gap:12px; }
-.brief-row { height:17px; display:grid; grid-template-columns:46px 1fr 30px; column-gap:6px; align-items:center; }
+.brief-row { height:17px; display:grid; grid-template-columns:46px 1fr 10px 30px; column-gap:5px; align-items:center; }
 .brief-tag { font-size:7px; font-weight:800; letter-spacing:0; color:#A31621; white-space:nowrap; overflow:hidden; }
 .brief-text { font-size:9.5px; line-height:12px; color:#2A3242; white-space:nowrap; overflow:hidden; }
-.brief-src { font-size:8px; font-weight:600; letter-spacing:0.3px; color:#4A5568; text-align:right; white-space:nowrap; overflow:hidden; }
+.brief-dot { width:6px; height:6px; border-radius:50%; display:inline-block; justify-self:center; }
+.brief-dot-claim { background:transparent; border:1.5px dashed #A31621; }
+.brief-src { font-size:8.5px; font-weight:600; letter-spacing:0.3px; color:#4A5568; text-align:right; white-space:nowrap; overflow:hidden; }
 
-/* ---------- excluded (948-988) ---------- */
-.excluded { height:40px; background:#FFFFFF; border:1px solid #D8D2C4; border-radius:4px; display:flex; flex-direction:row; align-items:center; gap:8px; padding:0 10px; flex:none; }
+/* ---------- excluded (956-992) ---------- */
+.excluded { height:36px; background:#FFFFFF; border:1px solid #D8D2C4; border-radius:4px; display:flex; flex-direction:row; align-items:center; gap:8px; padding:0 10px; flex:none; }
 .excluded-label { font-size:9px; font-weight:800; letter-spacing:0.8px; color:#A31621; white-space:nowrap; flex:none; }
 .excluded-items { font-size:9.5px; line-height:12px; color:#4A5568; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 
-/* ---------- footer (988-1024) ---------- */
-footer { height:36px; background:#0F1B3D; color:#FFFFFF; display:flex; flex-direction:row; justify-content:space-between; align-items:center; padding:0 14px; flex:none; }
+/* ---------- footer (992-1024) ---------- */
+footer { height:32px; background:#0F1B3D; color:#FFFFFF; display:flex; flex-direction:row; justify-content:space-between; align-items:center; padding:0 14px; flex:none; }
 .footer-left { font-size:10px; line-height:13px; color:#D8D2C4; white-space:nowrap; overflow:hidden; }
 .legend { display:flex; flex-direction:row; gap:12px; flex:none; }
 .legend-item { display:flex; flex-direction:row; align-items:center; gap:4px; font-size:9px; font-weight:700; letter-spacing:0.5px; color:#FFFFFF; white-space:nowrap; }
 .legend-dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
+.legend-dot-claim { background:transparent; border:1.5px dashed #A31621; }
 </style></head>
 <body>
 <div class="page" id="page">
@@ -205,9 +241,10 @@ footer { height:36px; background:#0F1B3D; color:#FFFFFF; display:flex; flex-dire
       <div class="kicker qa-text" data-qa data-field="kicker">THE WORLD IN ONE DAY</div>
       <div class="masthead qa-text" data-qa data-field="masthead">${esc(meta.date_long.toUpperCase())}</div>
       <div class="subtitle qa-text" data-qa data-field="subtitle">${esc(meta.subtitle_line)}</div>
+      <div class="threads">${threads}</div>
     </div>
     <div class="header-right">
-      <div class="counts qa-text" data-qa data-field="counts" id="header-counts">${nStories} SOURCED STORIES &middot; ${nScenes} DRAWN SCENES</div>
+      <div class="counts qa-text" data-qa data-field="counts" id="header-counts">${nStories} SOURCED STORIES &middot; ${nScenes} DRAWN SCENES &middot; ${nRegions} REGIONS</div>
       <div class="counts2 qa-text" data-qa data-field="counts2">${nBrief} IN BRIEF &middot; ALL TIMES UTC</div>
     </div>
   </header>
@@ -327,8 +364,8 @@ window.__runQA = function () {
   check("no_card_overlap", cardOverlap === 0, cardOverlap + " overlapping card pairs");
 
   // (4) vertical budget = 1024, no scroll, bands at their spec positions
-  var spec = { header: [0, 86], numbers: [94, 148], leads: [156, 404],
-    sec1: [412, 572], sec2: [580, 740], bottom: [748, 940], excluded: [948, 988], footer: [988, 1024] };
+  var spec = { header: [0, 98], numbers: [106, 160], leads: [168, 416],
+    sec1: [424, 584], sec2: [592, 752], bottom: [760, 948], excluded: [956, 992], footer: [992, 1024] };
   var budgetFails = [];
   Object.keys(spec).forEach(function (id) {
     var el = document.getElementById("band-" + id);
@@ -346,7 +383,23 @@ window.__runQA = function () {
   var countsEl = document.getElementById("header-counts");
   var countsOk = countsEl && countsEl.textContent.indexOf("29 SOURCED STORIES") >= 0 &&
     countsEl.textContent.indexOf("11 DRAWN SCENES") >= 0;
+  var regionsNum = -1;
+  if (countsEl) {
+    var rIdx = countsEl.textContent.indexOf(" REGIONS");
+    if (rIdx > 0) regionsNum = parseInt(countsEl.textContent.slice(0, rIdx).trim().split(" ").pop(), 10);
+  }
+  var regionsOk = regionsNum >= 9;
   check("header_counts", countsOk, countsEl ? countsEl.textContent : "missing");
+  check("regions_covered", regionsOk, regionsNum >= 0 ? regionsNum + " regions in header (need >=9)" : "no REGIONS count in header");
+  // (5a2) >=1 honest CLAIM + one status dot per brief row
+  var claimDots = document.querySelectorAll('.brief-dot[data-status="CLAIM"]').length;
+  var legendClaim = Array.from(document.querySelectorAll(".legend-item")).some(function (e) { return e.textContent.indexOf("CLAIM") >= 0; });
+  check("claim_present", claimDots >= 1 && legendClaim, claimDots + " CLAIM brief dots, legend CLAIM: " + legendClaim);
+  check("brief_dots", document.querySelectorAll(".brief-dot").length === 18,
+    document.querySelectorAll(".brief-dot").length + " brief dots (want 18)");
+  var rowHeights = new Set(Array.from(document.querySelectorAll(".brief-row")).map(function (r) { return Math.round(r.getBoundingClientRect().height); }));
+  check("brief_rows_aligned", rowHeights.size === 1 && rowHeights.has(17),
+    "brief row heights: " + Array.from(rowHeights).join(","));
   var numCells = document.querySelectorAll(".num-cell").length;
   var valueSizes = new Set(Array.from(document.querySelectorAll(".num-value"))
     .map(function (e) { return getComputedStyle(e).fontSize; }));
@@ -357,6 +410,18 @@ window.__runQA = function () {
   var refsValid = refIds.every(function (id) { return cardIds.indexOf(id) >= 0; }) && new Set(refIds).size === refIds.length;
   check("numbers_refs_match_cards", refsValid,
     "refs " + refIds.join(",") + " all valid card ids: " + refsValid);
+  // (5a) THREADS OF THE DAY: 3 chips, each <=34 chars, >=2 refs, refs are valid card ids
+  var chips = Array.from(document.querySelectorAll(".chip"));
+  var chipFails = [];
+  if (chips.length !== 3) chipFails.push(chips.length + " chips (want 3)");
+  chips.forEach(function (chip, i) {
+    var text = chip.querySelector(".chip-text");
+    if (text && text.textContent.length > 34) chipFails.push("chip " + (i + 1) + " text " + text.textContent.length + " chars");
+    var refs = (chip.getAttribute("data-refs") || "").split(",").map(Number);
+    if (refs.length < 2) chipFails.push("chip " + (i + 1) + " has " + refs.length + " refs (need >=2)");
+    refs.forEach(function (r) { if (cardIds.indexOf(r) < 0) chipFails.push("chip " + (i + 1) + " ref " + r + " is not a card id"); });
+  });
+  check("threads_valid", chipFails.length === 0, chipFails.join("; ") || "3 chips, each <=34 chars, >=2 valid refs");
   var pinIds = (document.getElementById("map").getAttribute("data-pins") || "").split(",").map(Number).sort(function (a, b) { return a - b; });
   check("map_pins_match_cards", JSON.stringify(pinIds) === JSON.stringify(cardIds),
     "pins " + pinIds.join(",") + " vs cards " + cardIds.join(","));

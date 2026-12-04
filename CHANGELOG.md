@@ -1,3 +1,32 @@
+# CHANGELOG — News Image 3 December 2026
+
+## v3 (4 Dec 2026) — revision of v2, per the v3 revision brief
+Final image: `assets/entry.png` (1024×1024, 718,107 bytes, sha256 `93531e023e002de4abe8abfb491e3d297dab25b8c9137098020c2cb2df7f20fe`).
+QA 20/20 green; two builds byte-identical; main.py twice byte-identical.
+
+### Coverage (10/10 regions — v2 had 0 Africa, thin Middle East)
+- New lead: November 2°C — first month ever above 2°C (WMO seasonal statement, Thu 3 Dec; data preliminary).
+- New secondary: DR Congo/Burundi — Kabila-led rebels drive ~6,000 to flee (BBC/Africanews/UNICEF, 3 Dec).
+- New briefs: Ethiopia (parliament ratifies executive presidency, AFP), Iran/Hormuz (IRGC mine claim — honest CLAIM), Sudan/UAE (Quad withdrawal, REU), South Korea ex-first lady (5-year term upheld, REU), Southern California storm (BBC).
+- Dropped 5 weakest briefs (Argentina poverty, Bolivia ex-general, Fort Hood execution, ex-Syrian general extradition, Boca Copa Argentina). Excluded strip cut 5 → 4 (2°C promoted to lead).
+
+### Threads of the Day (new)
+- 3 chips under the subtitle: WARS ON THREE FRONTS (1)(8)(11) · CLIMATE BREAKS RECORDS (2)(9) · CHIPS & MARKETS (5)(10). Header +12px (98px), reclaimed from bottom (−4), excluded (−4), footer (−4).
+
+### Scenes — Agnes illustrations replace inline SVG
+- 11 story-specific flat editorial illustrations, generated with Agnes (`agnes-image-2.5-flash`, 2K, 21:9), no text inside any image, visually verified at 200%. Registry: `tools/scenes.json` (file + exact prompt + provider + model + take). Three scenes needed a second take (passport, thermometer, chip — first takes carried garbled text/digits); the Gaza tents scene was regenerated a second time to fill the frame edge to edge.
+- Scene files: `assets/scenes/*.png` (800×343, LANCZOS).
+
+### Map, briefs, status
+- Map rebuilt: dot-matrix 5px (was 6px), equirectangular, crop lat −58..78 (was −58..84), red pins with white numbers.
+- Brief rows: 6px status dots; new CLAIM status (dashed red ring, in legend).
+- Secondary cards: scene 64px, text 96px, summaries ≤80 chars with 1 concrete number + 1 context, key number bolded.
+- Header counts now include N REGIONS: "29 SOURCED STORIES · 11 DRAWN SCENES · 10 REGIONS".
+
+### A/B test (ab_report.md)
+- Independent blind judge: v3 19/25 vs v2 17/25 vs benchmark (rank-1 ade-alam) 21/25.
+- v3 beats v2 head-to-head 2–0 in both orders (completeness, visual specificity), ties the other three, loses none — but does not meet the literal ≥4/5 outright-wins bar. v3 loses to the benchmark 1–3.
+
 # CHANGELOG — News Image 3 Dec 2026 v2 rebuild (HTML + Chromium)
 
 ## Defects from r1 (Pillow renderer) — fixed by the rebuild

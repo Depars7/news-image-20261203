@@ -1,12 +1,13 @@
 /**
- * Dot-matrix world map for the News Image 3 Dec 2026 rebuild.
- * Land dots sampled from land.json (Natural Earth 110m polygons) on a 6px
+ * Dot-matrix world map for the News Image 3 Dec 2026 v3.
+ * Land dots sampled from land.json (Natural Earth 110m polygons) on a 5px
  * grid; numbered pins with iterative collision relaxation + leader lines.
- * Projection: equirectangular, lon -168..192, lat -58..84 (same as r1).
+ * Projection: equirectangular, lon -168..192, lat -58..78 (v3 crop: the
+ * far north is cut so the inhabited latitudes get more pixels).
  */
 import { readFileSync } from "node:fs";
 
-const LON0 = -168, LON1 = 192, LAT0 = -58, LAT1 = 84;
+const LON0 = -168, LON1 = 192, LAT0 = -58, LAT1 = 78;
 
 export function project(lon, lat, w, h) {
   return [
@@ -30,8 +31,8 @@ export function loadLand(path) {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 
-/** Dots inside any land polygon on a 6px grid. Returns [[x,y],...] in px. */
-export function landDots(land, w, h, step = 6) {
+/** Dots inside any land polygon on a 5px grid. Returns [[x,y],...] in px. */
+export function landDots(land, w, h, step = 5) {
   const dots = [];
   for (let y = step / 2; y < h; y += step) {
     const lat = LAT1 - (y / h) * (LAT1 - LAT0);
@@ -93,7 +94,7 @@ export function renderMap(land, pins, w, h) {
   let s = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
   s += `<rect x="0" y="0" width="${w}" height="${h}" fill="#EDE8DA"/>`;
   for (const [x, y] of dots) {
-    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" fill="#4A5568"/>`;
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" fill="#4A5568"/>`;
   }
   for (const p of placed) {
     // true position: tiny dot; leader line if the pin was displaced
@@ -101,8 +102,8 @@ export function renderMap(land, pins, w, h) {
     if (Math.hypot(p.x - p.tx, p.y - p.ty) > 1) {
       s += `<line x1="${p.tx.toFixed(1)}" y1="${p.ty.toFixed(1)}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="#A31621" stroke-width="1"/>`;
     }
-    s += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.5" fill="#0F1B3D" stroke="#FFFFFF" stroke-width="1.2"/>`;
-    s += `<text x="${p.x.toFixed(1)}" y="${(p.y + 2.6).toFixed(1)}" font-family="Inter, sans-serif" font-size="7.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">${p.id}</text>`;
+    s += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.5" fill="#A31621" stroke="#FFFFFF" stroke-width="1.5"/>`;
+    s += `<text x="${p.x.toFixed(1)}" y="${(p.y + 3.2).toFixed(1)}" font-family="Inter, sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">${p.id}</text>`;
   }
   s += `</svg>`;
   return s;

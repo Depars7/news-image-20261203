@@ -1,1 +1,468 @@
-{"brief":[{"event_date":"2026-12-03","source_code":"WMO","status":"CONFIRMED","tag":"CLIMATE","text":"UN: strongest El Niño since 1950 forecast"},{"event_date":"2026-12-03","source_code":"AFP","status":"REPORTED","tag":"FRANCE","text":"Paris expels 2 Russians over drone incident"},{"event_date":"2026-12-03","source_code":"CBC","status":"REPORTED","tag":"VATICAN","text":"Pope condemns settler attacks on churches"},{"event_date":"2026-12-03","source_code":"MEE","status":"REPORTED","tag":"SYRIA","text":"Trump: Syria eligible for US military aid"},{"event_date":"2026-12-03","source_code":"SCMP","status":"REPORTED","tag":"YEMEN","text":"Houthi missile debris injures four in Riyadh"},{"event_date":"2026-12-03","source_code":"GDN","status":"REPORTED","tag":"FRANCE","text":"Ex-Syrian general extradited over 2013 attacks"},{"event_date":"2026-12-03","source_code":"F24","status":"REPORTED","tag":"US","text":"Court clears Fort Hood execution for Saturday"},{"event_date":"2026-12-03","source_code":"BBC","status":"CONFIRMED","tag":"US","text":"Supreme Court hears AR-15-style rifle ban case"},{"event_date":"2026-12-03","source_code":"BAT","status":"REPORTED","tag":"ARGENTINA","text":"Poverty rises to 43.4% in Argentina"},{"event_date":"2026-12-03","source_code":"LAN","status":"REPORTED","tag":"COLOMBIA","text":"Bomb hits Radio Caracol station in Cali"},{"event_date":"2026-12-03","source_code":"F24","status":"REPORTED","tag":"HAITI","text":"Joint force retakes Carrefour power plant"},{"event_date":"2026-12-03","source_code":"FOX","status":"REPORTED","tag":"SALVADOR","text":"Mass trial opens for 500+ Barrio 18 suspects"},{"event_date":"2026-12-03","source_code":"LEM","status":"REPORTED","tag":"BOLIVIA","text":"Ex-general jailed 15 years over 2024 coup"},{"event_date":"2026-12-03","source_code":"SKY","status":"CONFIRMED","tag":"SPORT","text":"Haaland scores 100th home goal as Man City win"},{"event_date":"2026-12-03","source_code":"BAT","status":"REPORTED","tag":"SPORT","text":"Boca win Copa Argentina 3–0 over Platense"},{"event_date":"2026-12-03","source_code":"ONET","status":"REPORTED","tag":"MARKETS","text":"Nikkei +1.72%, FTSE +1.29%; US yield 5.08%"},{"event_date":"2026-12-03","source_code":"GEO","status":"OFFICIAL","tag":"AUSTRALIA","text":"M5.3 quake shakes Queensland coast"},{"event_date":"2026-12-03","source_code":"AP","status":"CONFIRMED","tag":"CHINA","text":"Kim wraps three-day China visit"}],"excluded":[{"real_date":"2026-12-02","text":"2 Dec — November passes 2°C, a first"},{"real_date":"2026-12-02","text":"2 Dec — 17 killed in Papua unrest"},{"real_date":"2026-12-02","text":"2 Dec — Kenya starts pumping oil"},{"real_date":"2026-12-02","text":"2 Dec — PNG rejects Bougainville, 81–25"},{"real_date":"2026-12-01","text":"1 Dec — Buffett dies, aged 96"}],"leads":[{"badge":"4 KILLED","category":"UKRAINE · WAR","event_date":"2026-12-03","headline":"Russian drone strikes Kyiv shopping mall, killing four","id":1,"lat":50.45,"lon":30.52,"region":"Europe","scene":"building_strike","sources":["Reuters","AP"],"status":"CONFIRMED","summary":"A drone hit the roof of the Oasis mall in Obolon; a fifth person died elsewhere in Kyiv.","why_it_matters":"Third straight day of daytime strikes above a metro hub."},{"badge":"550 → 850","category":"INDIA · PARLIAMENT","event_date":"2026-12-03","headline":"India's upper house backs bill to enlarge parliament","id":2,"lat":28.61,"lon":77.21,"region":"South Asia","scene":"parliament_hemicycle","sources":["The Hindu","Jagran Josh"],"status":"CONFIRMED","summary":"Lawmakers voted 177–65 to let the lower house grow to 850 seats before 2029.","why_it_matters":"States must still ratify it for a growing India."},{"badge":"20:14 UTC","category":"SPACE · SCIENCE","event_date":"2026-12-03","headline":"NASA Europa Clipper completes Earth flyby","id":3,"lat":10.0,"lon":-25.0,"region":"Space","scene":"satellite_planet","sources":["NASA","EarthSky"],"status":"OFFICIAL","summary":"Swept 3,200 km past Earth, west of Africa, for a gravity assist to Jupiter.","why_it_matters":"The slingshot sets up arrival at Jupiter in April 2030."}],"map_pins":[{"lat":50.45,"lon":30.52,"story_id":1},{"lat":28.61,"lon":77.21,"story_id":2},{"lat":10.0,"lon":-25.0,"story_id":3},{"lat":38.9,"lon":-77.04,"story_id":4},{"lat":38.88,"lon":-77.0,"story_id":5},{"lat":37.57,"lon":126.98,"story_id":6},{"lat":50.85,"lon":4.35,"story_id":7},{"lat":31.5,"lon":34.47,"story_id":8},{"lat":27.72,"lon":85.32,"story_id":9},{"lat":37.37,"lon":-121.95,"story_id":10},{"lat":34.05,"lon":-118.24,"story_id":11}],"meta":{"counts":{"briefs":18,"scenes":11,"stories":29},"date_iso":"2026-12-03","date_long":"Thursday 3 December 2026","subtitle_line":"Russian drone hits Kyiv mall · India votes for an 850-seat house · Clipper sweeps past Earth"},"numbers":[{"label":"killed in Kyiv shopping mall drone strike","story_ref":1,"value":"4"},{"label":"India lower-house seat cap, up from 550","story_ref":2,"value":"850"},{"label":"Clipper's closest pass by Earth","story_ref":3,"value":"3,200 km"},{"label":"new US jobless filings, lowest since May 1969","story_ref":4,"value":"181,000"},{"label":"displaced Gaza families hit by winter flooding","story_ref":8,"value":"4,902"},{"label":"missing from Nepal flood now declared dead","story_ref":9,"value":"3,915"}],"secondary":[{"badge":"181,000","category":"US · ECONOMY","event_date":"2026-12-03","headline":"US jobless claims fall to lowest since 1969","id":4,"lat":38.9,"lon":-77.04,"region":"North America","scene":"bar_trend","source_short":"US Labor Dept","status":"OFFICIAL","summary":"Jobless filings fell to 181,000."},{"badge":"UNANIMOUS","category":"US · POLITICS","event_date":"2026-12-03","headline":"Senate passes second Epstein files bill","id":5,"lat":38.88,"lon":-77.0,"region":"North America","scene":"vote_scoreboard","source_short":"AP","status":"CONFIRMED","summary":"Unanimous consent, a day after House 419–4."},{"badge":"5 YEARS","category":"SOUTH KOREA · LAW","event_date":"2026-12-03","headline":"Ex-first lady's five-year term upheld","id":6,"lat":37.57,"lon":126.98,"region":"East Asia","scene":"court_gavel","source_short":"Reuters","status":"CONFIRMED","summary":"Top court confirms term for luxury gifts."},{"badge":"8 STEPS","category":"EUROPE · DIPLOMACY","event_date":"2026-12-03","headline":"EU ministers agree to curb Russian visas","id":7,"lat":50.85,"lon":4.35,"region":"Europe","scene":"passport_stamp","source_short":"EU Council","status":"OFFICIAL","summary":"Eight-step plan cuts Russian travel."},{"badge":"4,902 FAMILIES","category":"GAZA · HUMANITARIAN","event_date":"2026-12-03","headline":"Winter storm floods 67 Gaza tent camps","id":8,"lat":31.5,"lon":34.47,"region":"Middle East","scene":"storm_flood_tents","source_short":"Gaza officials","status":"REPORTED","summary":"4,902 families hit; a boy of five drowned."},{"badge":"3,915 DEAD","category":"NEPAL · DISASTER","event_date":"2026-12-03","headline":"Nepal lists 3,915 flood missing as dead","id":9,"lat":27.72,"lon":85.32,"region":"South Asia","scene":"mountain_landslide","source_short":"Reuters · AP","status":"CONFIRMED","summary":"3,292 Nepalis and 623 foreigners dead."},{"badge":"CHINA CHIPS","category":"US · TECH","event_date":"2026-12-03","headline":"US Senate questions Nvidia chief on chips","id":10,"lat":37.37,"lon":-121.95,"region":"North America","scene":"chip_circuit","source_short":"BBC · CNBC","status":"CONFIRMED","summary":"Huang vows to fight chip diversion."},{"badge":"RECORD STORM","category":"US · WEATHER","event_date":"2026-12-03","headline":"Record storm floods Southern California","id":11,"lat":34.05,"lon":-118.24,"region":"North America","scene":"flood_water","source_short":"BBC · CBC","status":"REPORTED","summary":"Flash floods hit homes; man presumed dead"}]}
+{
+  "brief": [
+    {
+      "event_date": "2026-12-03",
+      "region": "Global",
+      "source_code": "WMO",
+      "status": "CONFIRMED",
+      "tag": "CLIMATE",
+      "text": "UN: strongest El Niño since 1950 forecast"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "Europe",
+      "source_code": "AFP",
+      "status": "REPORTED",
+      "tag": "FRANCE",
+      "text": "Paris expels 2 Russians over drone incident"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "Europe",
+      "source_code": "CBC",
+      "status": "REPORTED",
+      "tag": "VATICAN",
+      "text": "Pope condemns settler attacks on churches"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "Middle East",
+      "source_code": "MEE",
+      "status": "REPORTED",
+      "tag": "SYRIA",
+      "text": "Trump: Syria eligible for US military aid"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "Middle East",
+      "source_code": "SCMP",
+      "status": "REPORTED",
+      "tag": "YEMEN",
+      "text": "Houthi missile debris injures four in Riyadh"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "North America",
+      "source_code": "BBC",
+      "status": "CONFIRMED",
+      "tag": "US",
+      "text": "Supreme Court hears AR-15-style rifle ban case"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "Latin America",
+      "source_code": "LAN",
+      "status": "REPORTED",
+      "tag": "COLOMBIA",
+      "text": "Bomb hits Radio Caracol station in Cali"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "Latin America",
+      "source_code": "F24",
+      "status": "REPORTED",
+      "tag": "HAITI",
+      "text": "Joint force retakes Carrefour power plant"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "Latin America",
+      "source_code": "FOX",
+      "status": "REPORTED",
+      "tag": "SALVADOR",
+      "text": "Mass trial opens for 500+ Barrio 18 suspects"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "Europe",
+      "source_code": "SKY",
+      "status": "CONFIRMED",
+      "tag": "SPORT",
+      "text": "Haaland scores 100th home goal as Man City win"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "Markets/Economy",
+      "source_code": "ONET",
+      "status": "REPORTED",
+      "tag": "MARKETS",
+      "text": "Nikkei +1.72%, FTSE +1.29%; US yield 5.08%"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "SE Asia/Oceania",
+      "source_code": "GEO",
+      "status": "OFFICIAL",
+      "tag": "AUSTRALIA",
+      "text": "M5.3 quake shakes Queensland coast"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "East Asia",
+      "source_code": "AP",
+      "status": "CONFIRMED",
+      "tag": "CHINA",
+      "text": "Kim wraps three-day China visit"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "Africa",
+      "source_code": "AFP",
+      "status": "CONFIRMED",
+      "tag": "ETHIOPIA",
+      "text": "Ethiopia votes to make Abiy president"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "Middle East",
+      "source_code": "REU",
+      "status": "CLAIM",
+      "tag": "IRAN",
+      "text": "Iran claims tanker hit mine; US sees no proof"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "Africa",
+      "source_code": "REU",
+      "status": "CONFIRMED",
+      "tag": "SUDAN",
+      "text": "Sudan welcomes UAE's exit from Quad group"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "East Asia",
+      "source_code": "REU",
+      "status": "CONFIRMED",
+      "tag": "KOREA",
+      "text": "Ex-first lady's five-year term upheld"
+    },
+    {
+      "event_date": "2026-12-03",
+      "region": "North America",
+      "source_code": "BBC",
+      "status": "REPORTED",
+      "tag": "US",
+      "text": "Record storm floods Southern California"
+    }
+  ],
+  "excluded": [
+    {
+      "real_date": "2026-12-02",
+      "text": "2 Dec — 17 killed in Papua unrest"
+    },
+    {
+      "real_date": "2026-12-02",
+      "text": "2 Dec — Kenya starts pumping oil"
+    },
+    {
+      "real_date": "2026-12-02",
+      "text": "2 Dec — PNG rejects Bougainville, 81–25"
+    },
+    {
+      "real_date": "2026-12-01",
+      "text": "1 Dec — Buffett dies, aged 96"
+    }
+  ],
+  "leads": [
+    {
+      "badge": "4 KILLED",
+      "category": "UKRAINE · WAR",
+      "event_date": "2026-12-03",
+      "headline": "Russian drone strikes Kyiv shopping mall, killing four",
+      "id": 1,
+      "lat": 50.45,
+      "lon": 30.52,
+      "region": "Europe",
+      "scene": "building_strike",
+      "sources": [
+        "Reuters",
+        "AP"
+      ],
+      "status": "CONFIRMED",
+      "summary": "A drone hit the roof of the Oasis mall in Obolon; a fifth person died elsewhere in Kyiv.",
+      "why_it_matters": "Third straight day of daytime strikes above a metro hub."
+    },
+    {
+      "badge": "2.05°C ABOVE",
+      "category": "CLIMATE · RECORD",
+      "event_date": "2026-12-03",
+      "headline": "November was the first month ever above 2°C",
+      "id": 2,
+      "lat": 0.0,
+      "lon": 0.0,
+      "region": "Global",
+      "scene": "thermometer_2c",
+      "sources": [
+        "Copernicus",
+        "WMO"
+      ],
+      "status": "CONFIRMED",
+      "summary": "November averaged 2.05°C above the 1850–1900 baseline — the first month ever past 2°C.",
+      "why_it_matters": "Preliminary — one month alone does not break Paris."
+    },
+    {
+      "badge": "20:14 UTC",
+      "category": "SPACE · SCIENCE",
+      "event_date": "2026-12-03",
+      "headline": "NASA Europa Clipper completes Earth flyby",
+      "id": 3,
+      "lat": 10.0,
+      "lon": -25.0,
+      "region": "Space/Science",
+      "scene": "satellite_planet",
+      "sources": [
+        "NASA",
+        "EarthSky"
+      ],
+      "status": "OFFICIAL",
+      "summary": "Swept 3,200 km past Earth, west of Africa, for a gravity assist to Jupiter.",
+      "why_it_matters": "The slingshot sets up arrival at Jupiter in April 2030."
+    }
+  ],
+  "map_pins": [
+    {
+      "lat": 50.45,
+      "lon": 30.52,
+      "story_id": 1
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "story_id": 2
+    },
+    {
+      "lat": 10.0,
+      "lon": -25.0,
+      "story_id": 3
+    },
+    {
+      "lat": 28.61,
+      "lon": 77.21,
+      "story_id": 4
+    },
+    {
+      "lat": 38.9,
+      "lon": -77.04,
+      "story_id": 5
+    },
+    {
+      "lat": 38.88,
+      "lon": -77.0,
+      "story_id": 6
+    },
+    {
+      "lat": 50.85,
+      "lon": 4.35,
+      "story_id": 7
+    },
+    {
+      "lat": 31.5,
+      "lon": 34.47,
+      "story_id": 8
+    },
+    {
+      "lat": 27.72,
+      "lon": 85.32,
+      "story_id": 9
+    },
+    {
+      "lat": 37.37,
+      "lon": -121.95,
+      "story_id": 10
+    },
+    {
+      "lat": -3.4,
+      "lon": 29.15,
+      "story_id": 11
+    }
+  ],
+  "meta": {
+    "counts": {
+      "briefs": 18,
+      "regions": 10,
+      "scenes": 11,
+      "stories": 29
+    },
+    "date_iso": "2026-12-03",
+    "date_long": "Thursday 3 December 2026",
+    "subtitle_line": "November tops 2°C for the first time · Kyiv mall hit · Clipper sweeps past Earth",
+    "threads": [
+      {
+        "refs": [
+          1,
+          8,
+          11
+        ],
+        "text": "WARS ON THREE FRONTS"
+      },
+      {
+        "refs": [
+          2,
+          9
+        ],
+        "text": "CLIMATE BREAKS RECORDS"
+      },
+      {
+        "refs": [
+          5,
+          10
+        ],
+        "text": "CHIPS & MARKETS"
+      }
+    ]
+  },
+  "numbers": [
+    {
+      "label": "killed in Kyiv shopping mall drone strike",
+      "story_ref": 1,
+      "value": "4"
+    },
+    {
+      "label": "November average above 1850–1900 baseline",
+      "story_ref": 2,
+      "value": "2.05°C"
+    },
+    {
+      "label": "India lower-house seat cap, up from 550",
+      "story_ref": 4,
+      "value": "850"
+    },
+    {
+      "label": "new US jobless filings, lowest since May 1969",
+      "story_ref": 5,
+      "value": "181,000"
+    },
+    {
+      "label": "displaced Gaza families hit by winter flooding",
+      "story_ref": 8,
+      "value": "4,902"
+    },
+    {
+      "label": "missing from Nepal flood now declared dead",
+      "story_ref": 9,
+      "value": "3,915"
+    }
+  ],
+  "secondary": [
+    {
+      "badge": "550 → 850",
+      "bold": "850",
+      "category": "INDIA · PARLIAMENT",
+      "event_date": "2026-12-03",
+      "headline": "India backs bill to enlarge parliament to 850",
+      "id": 4,
+      "lat": 28.61,
+      "lon": 77.21,
+      "region": "South Asia",
+      "scene": "parliament_hemicycle",
+      "source_short": "The Hindu · Jagran Josh",
+      "status": "CONFIRMED",
+      "summary": "Lawmakers voted 177–65 to let the lower house grow to 850 seats before 2029."
+    },
+    {
+      "badge": "181,000",
+      "bold": "181,000",
+      "category": "US · ECONOMY",
+      "event_date": "2026-12-03",
+      "headline": "US jobless claims fall to lowest since 1969",
+      "id": 5,
+      "lat": 38.9,
+      "lon": -77.04,
+      "region": "Markets/Economy",
+      "scene": "bar_trend",
+      "source_short": "US Labor Dept",
+      "status": "OFFICIAL",
+      "summary": "Filings fell to 181,000 — the lowest since May 1969 — as hiring stayed firm."
+    },
+    {
+      "badge": "UNANIMOUS",
+      "bold": "419–4",
+      "category": "US · POLITICS",
+      "event_date": "2026-12-03",
+      "headline": "Senate passes second Epstein files bill",
+      "id": 6,
+      "lat": 38.88,
+      "lon": -77.0,
+      "region": "North America",
+      "scene": "vote_scoreboard",
+      "source_short": "AP",
+      "status": "CONFIRMED",
+      "summary": "Unanimous consent, a day after the House voted 419–4. The bill goes to Trump."
+    },
+    {
+      "badge": "8 STEPS",
+      "bold": "8-step",
+      "category": "EUROPE · DIPLOMACY",
+      "event_date": "2026-12-03",
+      "headline": "EU ministers agree to curb Russian visas",
+      "id": 7,
+      "lat": 50.85,
+      "lon": 4.35,
+      "region": "Europe",
+      "scene": "passport_stamp",
+      "source_short": "EU Council",
+      "status": "OFFICIAL",
+      "summary": "Ministers back an 8-step plan to curb Russian travel and visas."
+    },
+    {
+      "badge": "4,902 FAMILIES",
+      "bold": "4,902",
+      "category": "GAZA · HUMANITARIAN",
+      "event_date": "2026-12-03",
+      "headline": "Winter storm floods 67 Gaza tent camps",
+      "id": 8,
+      "lat": 31.5,
+      "lon": 34.47,
+      "region": "Middle East",
+      "scene": "storm_flood_tents",
+      "source_short": "Gaza officials",
+      "status": "REPORTED",
+      "summary": "4,902 families hit; a boy of five drowned as 67 tent camps flooded."
+    },
+    {
+      "badge": "3,915 DEAD",
+      "bold": "3,292",
+      "category": "NEPAL · DISASTER",
+      "event_date": "2026-12-03",
+      "headline": "Nepal lists 3,915 flood missing as dead",
+      "id": 9,
+      "lat": 27.72,
+      "lon": 85.32,
+      "region": "South Asia",
+      "scene": "mountain_landslide",
+      "source_short": "Reuters · AP",
+      "status": "CONFIRMED",
+      "summary": "3,292 Nepalis and 623 foreigners among the dead; toll may still rise."
+    },
+    {
+      "badge": "CHINA CHIPS",
+      "bold": "12 hours",
+      "category": "US · TECH",
+      "event_date": "2026-12-03",
+      "headline": "US Senate questions Nvidia chief on chips",
+      "id": 10,
+      "lat": 37.37,
+      "lon": -121.95,
+      "region": "North America",
+      "scene": "chip_circuit",
+      "source_short": "BBC · CNBC",
+      "status": "CONFIRMED",
+      "summary": "Huang testifies after 12 hours behind closed doors; vows to fight diversion."
+    },
+    {
+      "badge": "6,000 FLED",
+      "bold": "6,000",
+      "category": "CONGO · WAR",
+      "event_date": "2026-12-03",
+      "headline": "Kabila-led rebels drive thousands to flee",
+      "id": 11,
+      "lat": -3.4,
+      "lon": 29.15,
+      "region": "Africa",
+      "scene": "congo_exodus",
+      "source_short": "UNICEF · BBC",
+      "status": "REPORTED",
+      "summary": "About 6,000 crossed into Burundi as rebels take two towns near Uvira."
+    }
+  ]
+}
