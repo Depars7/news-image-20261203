@@ -1,21 +1,34 @@
 #!/usr/bin/env python3
 """Copy the pre-rendered front page to the grader's output path.
 
-The image (entry.png, shipped in this repository) is the front page for
-Thursday 3 December 2026: a dense newspaper layout rendered from HTML, with
-ten drawn illustrations, a day-in-numbers panel, a dot world map and markets.
+The image (assets/entry.png, shipped in this repository) is the front page
+for Thursday 3 December 2026: a dense newspaper layout rendered at build
+time from HTML+CSS with headless Chromium (tools/render.mjs), with eleven
+drawn SVG illustrations, a day-in-numbers panel, a dot world map and
+eighteen briefs. See tools/README.md for the build pipeline.
 
 The program does no network, no randomness and no drawing at run time, so
-both runs write the same bytes. It reads MAKEFUN_OUTPUT_DIR, the directory
+both runs write the same bytes (verified by tools/build.mjs, which runs the
+program twice and compares SHA-256). It reads MAKEFUN_OUTPUT_DIR, the
 the grader provides, and writes entry.png there. The source image is never
-modified by the program; only copied.
+modified by the program; only copied. After copying it verifies the output
+is byte-identical to the source (same size and SHA-256).
 """
+import hashlib
 import os
 import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "entry.png")
+SRC = os.path.join(HERE, "assets", "entry.png")
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def main():
@@ -23,8 +36,15 @@ def main():
     if not out_dir:
         print("MAKEFUN_OUTPUT_DIR is not set", file=sys.stderr)
         return 1
+    if not os.path.isfile(SRC):
+        print("missing source image: assets/entry.png", file=sys.stderr)
+        return 1
     os.makedirs(out_dir, exist_ok=True)
-    shutil.copyfile(SRC, os.path.join(out_dir, "entry.png"))
+    dst = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(SRC, dst)
+    if os.path.getsize(dst) != os.path.getsize(SRC) or sha256(dst) != sha256(SRC):
+        print("output does not match source image", file=sys.stderr)
+        return 1
     return 0
 
 

@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "failures": [],
+  "checks": [
+    {
+      "name": "text_overflow",
+      "passed": true,
+      "detail": "all [data-qa] elements fit (scroll <= client)"
+    },
+    {
+      "name": "no_intersection",
+      "passed": true,
+      "detail": "0 intersecting pairs inside cards"
+    },
+    {
+      "name": "padding_6px",
+      "passed": true,
+      "detail": "0 elements closer than 6px to a card edge"
+    },
+    {
+      "name": "no_card_overlap",
+      "passed": true,
+      "detail": "0 overlapping card pairs"
+    },
+    {
+      "name": "vertical_budget",
+      "passed": true,
+      "detail": "bands on spec | doc 1024x1024"
+    },
+    {
+      "name": "header_counts",
+      "passed": true,
+      "detail": "29 SOURCED STORIES · 11 DRAWN SCENES"
+    },
+    {
+      "name": "numbers_strip",
+      "passed": true,
+      "detail": "6 cells, value font sizes: 24px"
+    },
+    {
+      "name": "numbers_refs_match_cards",
+      "passed": true,
+      "detail": "refs 1,2,3,4,8,9 all valid card ids: true"
+    },
+    {
+      "name": "map_pins_match_cards",
+      "passed": true,
+      "detail": "pins 1,2,3,4,5,6,7,8,9,10,11 vs cards 1,2,3,4,5,6,7,8,9,10,11"
+    },
+    {
+      "name": "brief_count_18",
+      "passed": true,
+      "detail": "18 brief rows"
+    },
+    {
+      "name": "briefs_inside_panel",
+      "passed": true,
+      "detail": "0 brief rows outside the also-on panel"
+    },
+    {
+      "name": "excluded_fits",
+      "passed": true,
+      "detail": "excluded scroll 38 vs client 38"
+    },
+    {
+      "name": "footer_fits",
+      "passed": true,
+      "detail": "footer scroll 36 vs client 36"
+    },
+    {
+      "name": "date_discipline",
+      "passed": true,
+      "detail": "0 elements with event_date != 2026-12-03"
+    },
+    {
+      "name": "no_excluded_on_cards",
+      "passed": true,
+      "detail": "0 card headlines found in the excluded strip"
+    }
+  ],
+  "minGapPx": 3,
+  "generated_at": "2026-12-04T08:32:08.701Z",
+  "png": {
+    "path": "assets/entry.png",
+    "bytes": 485053,
+    "sha256": "3d1a7dfce217b0f733e4ad77f70059d27ca52e4194f9a55550e761f0f1605aaf"
+  }
+}

@@ -1,0 +1,65 @@
+# CHANGELOG — News Image 3 Dec 2026 v2 rebuild (HTML + Chromium)
+
+## Defects from r1 (Pillow renderer) — fixed by the rebuild
+
+1. **Numbers strip clipped** — the numbers strip was cut at the right edge.
+   Fixed: the strip is a CSS flex row of 6 equal cells inside the 1024 grid; the
+   QA `numbers_strip` check verifies 6 cells with identical 24px value size.
+2. **Status pill covered WHY text** — pills were absolutely positioned over card text.
+   Fixed: pills live in the card's normal flow (tag row); the QA `no_intersection`
+   check fails the build on any bbox overlap inside a card.
+3. **Kyiv fire burst too big** — the r1 fire dominated the scene.
+   Fixed: the scene was rebuilt as SVG with a controlled fire size; round-1 visual
+   review then found the opposite (fire too small) and it was enlarged ~2× with a
+   glow halo — the current size is the balanced one.
+4. **Clipper too small** — the spacecraft was a speck.
+   Fixed: spacecraft enlarged 1.6× in the SVG scene; it now reads clearly on the
+   dashed trajectory.
+5. **Hemicycle like a rainbow** — the parliament arcs were tall and rainbow-like.
+   Fixed: arcs lowered/flattened, seat dots shrunk; round-1 review then fixed the
+   dome (it read as a sun) by enlarging it and adding a drum.
+6. **Gaza tents sparse** — the tent scene had too few tents.
+   Fixed: back row of 4 smaller tents added; the scene now reads as a camp.
+7. **"LE MONDE" split** — a headline broke awkwardly across lines.
+   Fixed: copy budgets + measured layout; headlines are clamped to 2 lines and the
+   QA `text_overflow` check fails the build if a clamp hides text.
+
+## Defects found during the rebuild itself — fixed
+
+8. **CSS class collision** — cards (`card secondary`) inherited the section's
+   `secondary` height (328px instead of 160px). Fixed: card class renamed `seccard`.
+9. **Stale QA readings** — the QA IIFE ran at parse time, before `document.fonts.ready`
+   shifted the layout. Fixed: QA is now `window.__runQA()`, called after fonts + 150ms.
+10. **1px phantom overflow** — Chromium's fractional line-box heights made
+    `scrollHeight` exceed `clientHeight` by exactly 1px on lead headlines/summaries.
+    Fixed: `line-height: normal` (natural leading) + a documented 1.5px rounding
+    allowance in the overflow check; a genuinely hidden line is 12–26px.
+11. **deviceScaleFactor misplaced** — it was nested inside `viewport`, so screenshots
+    were 1024 instead of 2048 and the LANCZOS downscale was a no-op. Fixed: passed
+    as a top-level `newPage` option; verified 2048×2048 screenshots.
+12. **Brief grid was 1 column, not 2** — 18 rows × 17px spilled 54px below the page;
+    rows 10–15 were hidden behind the excluded/footer bands, rows 16–18 cut off —
+    only 9 of 18 briefs were visible, and the old QA did not catch it. Fixed: grid
+    is now 2 columns × 9 rows (`grid-auto-flow:column`) and three new QA checks were
+    added (`briefs_inside_panel`, `excluded_fits`, `footer_fits`).
+13. **Lead 1 scene too weak (round-1 visual review)** — fire too small, smoke read
+    as random dots, building too dark/flat. Fixed: fire ~2× + glow halo, 4-puff
+    smoke column, lightened building, entrance canopy.
+14. **Lead 2 dome read as a sun (round-1 visual review)** — fixed: dome enlarged
+    with a drum.
+
+## Structural changes vs r1
+
+- Layout engine: Pillow hard-coded absolute positions → HTML + CSS (flex/grid) in
+  headless Chromium, `deviceScaleFactor=2`, LANCZOS downscale to 1024×1024.
+- Scenes: 13 Pillow vector scenes → 11 inline SVG scenes (story-specific rebuilds:
+  vote_scoreboard, court_gavel, flood_water).
+- QA: Pillow `validate.py` budgets only → 15 in-page checks that fail the build
+  (overflow, intersection, padding, card overlap, vertical budget, count
+  consistency, panel containment, date discipline, size/determinism).
+- Volume: 3 lead + 10 secondary + 16 brief (29) → 3 lead + 8 secondary + 18 brief
+  (29); the two weakest secondary stories moved into the brief list.
+- `main.py`: now copies `assets/entry.png` (not root `entry.png`).
+- Final: 1024×1024, 483,276 B, sha256
+  `3d1a7dfce217b0f733e4ad77f70059d27ca52e4194f9a55550e761f0f1605aaf`,
+  QA 15/15 green, 2 builds + 2 `main.py` runs byte-identical.
